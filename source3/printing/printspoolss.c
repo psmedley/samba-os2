@@ -18,6 +18,11 @@
 */
 
 #include "includes.h"
+
+#ifdef __OS2__
+/* kLIBC, not declared by the headers used here */
+int setmode(int fd, int mode);
+#endif
 #include "system/filesys.h"
 #include "printing.h"
 #include "rpc_client/rpc_client.h"

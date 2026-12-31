@@ -20,6 +20,11 @@
 */
 
 #include "includes.h"
+
+#ifdef __OS2__
+/* kLIBC, not declared by the headers used here */
+int setmode(int fd, int mode);
+#endif
 #include "system/syslog.h"
 #include "system/filesys.h"
 #include "printing.h"
