@@ -555,7 +555,10 @@ int os2_setdatetime(time_t t)
 	return rc;
 }
 
+/* only if the system headers support IPv6 */
+#ifdef IN6ADDR_ANY_INIT
 const struct in6_addr in6addr_any = IN6ADDR_ANY_INIT;
+#endif
 
 #if 1
 /****************************************************************************
