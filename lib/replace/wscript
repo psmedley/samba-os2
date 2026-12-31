@@ -929,7 +929,14 @@ def build(bld):
                         target='stdbool.h',
                         enabled = not bld.CONFIG_SET('HAVE_STDBOOL_H'))
 
-    bld.SAMBA_SUBSYSTEM('samba_intl', source='', use_global_deps=False,deps=bld.env.intl_libs)
+    intl_libs = bld.env.intl_libs
+    if Utils.is_os2 and not intl_libs and bld.CONFIG_SET('HAVE_LIBINTL_H'):
+        # configure can find a plain gettext() without libintl, but libintl.h
+        # redirects the calls to libintl_gettext() etc, which only it provides
+        intl_libs = 'intl'
+        bld.env.LIB_INTL = ['intl']
+        bld.env.TARGET_TYPE['intl'] = 'SYSLIB'
+    bld.SAMBA_SUBSYSTEM('samba_intl', source='', use_global_deps=False, deps=intl_libs)
 
 def testonly(ctx):
     '''run talloc testsuite'''
