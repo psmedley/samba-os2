@@ -43,6 +43,10 @@
 #define getpagesize() 0x2000
 #endif
 
+#ifdef __OS2__
+int os2_crtActiveLock(struct tdb_context *tdb, const char *name, const char *origin);
+#endif
+
 typedef uint32_t tdb_len_t;
 typedef uint32_t tdb_off_t;
 

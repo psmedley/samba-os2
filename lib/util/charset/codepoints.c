@@ -16504,6 +16504,12 @@ struct smb_iconv_handle {
 
 static struct smb_iconv_handle *global_iconv_handle = NULL;
 
+#ifdef __OS2__
+/* from source3/param/loadparm.c */
+const char *lp_dos_charset(void);
+const char *lp_unix_charset(void);
+#endif
+
 struct smb_iconv_handle *get_iconv_handle(void)
 {
 	if (global_iconv_handle == NULL) {

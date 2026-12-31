@@ -57,7 +57,7 @@
 // Samba DEBUG() needs the following includes and defines
 #include <stdbool.h>
 #include "../lib/replace/replace.h"
-#include "local.h"
+#include "../include/local.h"
 #include "../lib/util/attr.h"
 #include "../lib/util/debug.h"
 

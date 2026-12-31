@@ -24,6 +24,9 @@
 #include "lib/util/genrand.h"
 #include "sys_rw_data.h"
 #include "lib/util/blocking.h"
+#ifdef __OS2__
+#include "lib/crypto/md4.h"
+#endif
 
 static int urand_fd = -1;
 
@@ -59,7 +62,7 @@ _PUBLIC_ void generate_random_buffer(uint8_t *out, int len)
 	while(len > 0) {
 		int copy_len = len > 16 ? 16 : len;
 
-		os2_randget(md4_buf, sizeof(md4_buf));
+		os2_randget((char *)md4_buf, sizeof(md4_buf));
 		mdfour(tmp_buf, md4_buf, sizeof(md4_buf));
 		memcpy(p, tmp_buf, copy_len);
 		p += copy_len;

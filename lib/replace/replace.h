@@ -973,4 +973,16 @@ bool uid_wrapper_enabled(void);
 #include <sys/atomic.h>
 #endif
 
+#ifdef __OS2__
+/* OS/2 helper functions from source3/lib/os2helper.c */
+struct ifaddrs;
+int os2_isattribute(char *path, unsigned short attr);
+bool os2_GetExeName(char *sExeName, int lExeName);
+int os2_GetExePath(char *buff);
+int os2_pipe(int fds[2]);
+void os2_randget(char *buffer, int length);
+int os2_setdatetime(time_t t);
+int os2_getifaddrs(struct ifaddrs **ifap);
+#endif
+
 #endif /* _LIBREPLACE_REPLACE_H */
