@@ -25,8 +25,30 @@
 #include "sys_rw_data.h"
 #include "lib/util/blocking.h"
 #ifdef __OS2__
-#include "lib/crypto/md4.h"
-#endif
+#include <gnutls/gnutls.h>
+#include <gnutls/crypto.h>
+
+static void os2_gnutls_random(gnutls_rnd_level_t level, uint8_t *out, int len)
+{
+	static bool initialized = false;
+
+	if (len <= 0) {
+		return;
+	}
+
+	if (!initialized) {
+		if (gnutls_global_init() != GNUTLS_E_SUCCESS) {
+			abort();
+		}
+		initialized = true;
+	}
+
+	/* Never continue with predictable data */
+	if (gnutls_rnd(level, out, len) != 0) {
+		abort();
+	}
+}
+#else
 
 static int urand_fd = -1;
 
@@ -41,34 +63,15 @@ static void open_urandom(void)
 	}
 	smb_set_close_on_exec(urand_fd);
 }
+#endif
 
 _PUBLIC_ void generate_random_buffer(uint8_t *out, int len)
 {
+#ifdef __OS2__
+	os2_gnutls_random(GNUTLS_RND_RANDOM, out, len);
+#else
 	ssize_t rw_ret;
 
-#ifdef __OS2__
-	unsigned char md4_buf[64];
-	unsigned char tmp_buf[16];
-	unsigned char *p;
-
-	/*
-	 * Generate random numbers in chunks of 64 bytes,
-	 * then md4 them & copy to the output buffer.
-	 * This way the raw state of the stream is never externally
-	 * seen.
-	 */
-
-	p = out;
-	while(len > 0) {
-		int copy_len = len > 16 ? 16 : len;
-
-		os2_randget((char *)md4_buf, sizeof(md4_buf));
-		mdfour(tmp_buf, md4_buf, sizeof(md4_buf));
-		memcpy(p, tmp_buf, copy_len);
-		p += copy_len;
-		len -= copy_len;
-	}
-#else
 	open_urandom();
 
 	rw_ret = read_data(urand_fd, out, len);
@@ -84,5 +87,9 @@ _PUBLIC_ void generate_random_buffer(uint8_t *out, int len)
  */
 _PUBLIC_ void generate_secret_buffer(uint8_t *out, int len)
 {
+#ifdef __OS2__
+	os2_gnutls_random(GNUTLS_RND_KEY, out, len);
+#else
 	generate_random_buffer(out, len);
+#endif
 }
