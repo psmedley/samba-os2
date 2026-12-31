@@ -65,6 +65,9 @@
 #define ENOATTR 22
 #endif
 
+/* kLIBC internal, from InnoTekLIBC/backend.h */
+int __libc_Back_ioFileSizeSet(int fh, off_t cbFile, int fZero);
+
 int os2_ftruncate(int fd, off_t size)
 {
 	/* We call __libc_Back_ioFileSizeSet directly instead of 

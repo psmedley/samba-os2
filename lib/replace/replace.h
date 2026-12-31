@@ -975,6 +975,7 @@ bool uid_wrapper_enabled(void);
 
 #ifdef __OS2__
 /* OS/2 helper functions from source3/lib/os2helper.c */
+#include <time.h>
 struct ifaddrs;
 int os2_isattribute(char *path, unsigned short attr);
 bool os2_GetExeName(char *sExeName, int lExeName);
