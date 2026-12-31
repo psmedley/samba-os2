@@ -23,6 +23,10 @@
 #include "modules/vfs_posixacl.h"
 #ifdef __OS2__
 #include <acl.h>
+#ifndef HAVE_ACL_GET_PERM_NP
+/* libacl extension, normally declared in acl/libacl.h */
+int acl_get_perm(acl_permset_t permset_d, acl_perm_t perm);
+#endif
 #endif
 
 /* prototypes for static functions first - for clarity */
