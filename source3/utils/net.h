@@ -28,7 +28,11 @@ struct cli_state;
 
 #include "intl.h"
 #ifdef HAVE_LIBINTL_H
+/* libintl.h may declare sprintf(), which safe_string.h defines as an error */
+#pragma push_macro("sprintf")
+#undef sprintf
 #include <libintl.h>
+#pragma pop_macro("sprintf")
 #endif
 
 #if defined(HAVE_GETTEXT) && !defined(__LCLINT__)
